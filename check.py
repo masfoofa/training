@@ -131,6 +131,7 @@ EXERCISES = {
     "3.4": ("3.4.R", "png_script", "احفظ الشكل بـ ggsave في results/3.4_libsize.png، وأنشئ المجلد أولاً.", False),
     "3.5": ("3.5.R", "output", "احسب CPM لكل عمود، ثم عدّ الجينات التي CPM >= 50 في 6 عينات على الأقل.", False),
     "3.6": ("3.6.qmd", "quarto", "يحتاج الملف عنواناً (title) و3 كتل كود R على الأقل، ثم شغّل quarto render.", True),
+    "cp3": ("cp3_report.R", "cp3", "راجع: log2(CPM+1)، وأكثر 200 جين تبايناً، و prcomp(center=TRUE, scale.=FALSE).", False),
     "4.1": ("4.1.txt", "text", "راجع الفرق بين GSE و GSM و SRR، وأدوات تنزيل SRA.", False),
     "4.2": ("stage4/fastp_summary.tsv", "fastp", "يجب أن يحتوي الملف 6 عينات بأعمدة sample و reads_before و reads_after، من ملفات fastp JSON.", False),
     "4.3": ("stage4/quant", "quant", "يجب أن يوجد answers/stage4/quant/SAMPLE.quant.sf لكل عينة من العينات الست.", False),
@@ -149,7 +150,6 @@ EXERCISES = {
     "5.8": ("stage5/rmsf.tsv", "rmsf", "يجب أن يحتوي الجدول 129 سطراً (حمضاً أمينياً) بالأعمدة resid و resname و rmsf_A.", False),
     "cp5": ("stage5/cp5", "cp5", "راجع قائمة الملفات المطلوبة في مشروع المرحلة 5.", False),
     "cap": ("capstone", "capstone", "راجع قائمة الملفات والأقسام المطلوبة في stage6/capstone.md.", False),
-    "cp3": ("cp3_report.R", "cp3", "راجع: log2(CPM+1)، وأكثر 200 جين تبايناً، و prcomp(center=TRUE, scale.=FALSE).", False),
 }
 
 
