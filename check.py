@@ -11,7 +11,7 @@ Your answers live in the answers/ folder. Each answer script runs in a
 temporary copy of the repository, so nothing you do can damage the data.
 Only the Python standard library is used.
 """
-import gzip, hashlib, json, math, os, platform, random, shutil, subprocess, sys, tempfile
+import gzip, hashlib, re, json, math, os, platform, random, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 ANS = os.path.join(ROOT, "answers")
@@ -223,8 +223,15 @@ def fake_gff_vcf(box, rng):
     return gff, vcf, by_type, per_gene
 
 
+MISSING_MODULES = set()
+
+
 def run(cmd, cwd):
-    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=TIMEOUT)
+    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=TIMEOUT)
+    m = re.search(r"No module named '([^'.]+)", r.stderr or "")
+    if m:
+        MISSING_MODULES.add(m.group(1))
+    return r
 
 
 def fake_fastq(path, rng):
@@ -624,6 +631,10 @@ def main():
     done = sum(1 for _, s, _ in results if s == "pass")
     total = sum(1 for _, s, _ in results if s != "skip")
     print(f"\nالنتيجة: {done} من {total} تمارين صحيحة.")
+    if MISSING_MODULES:
+        names = "، ".join(sorted(MISSING_MODULES))
+        print(f"\n⚠️  بعض حلولك لم تعمل لأن مكتبات بايثون غير مثبتة: {names}")
+        print("   فعّل بيئة الدورة أولاً (الدرس 0.2) ثم أعد التشغيل: conda activate masfoofa")
     milestones = ["cp1", "cp2", "cp3", "cp4", "cp5", "cap"]
     passed = {ex for ex, st, _ in results if st == "pass"}
     if all(m in [e for e, _, _ in results] for m in milestones):
